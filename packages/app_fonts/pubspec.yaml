@@ -1,0 +1,13 @@
+# ПР №10, задание 3: изолированный локальный пакет шрифтов
+name: app_fonts
+description: Локальный пакет шрифтов проекта
+publish_to: 'none'
+environment:
+  sdk: ^3.5.0
+flutter:
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: fonts/Inter-Regular.ttf
+        - asset: fonts/Inter-Italic.ttf
+          style: italic
