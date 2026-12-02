@@ -1,59 +1,93 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const Practic12App());
+void main() {
+  runApp(const MyApp());
+}
 
-class Practic12App extends StatelessWidget {
-  const Practic12App({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  bool _dark = false;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Practic 12',
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      home: const AssetsScreen(),
+      title: 'PR 12',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(useMaterial3: true, colorSchemeSeed: const Color(0xFF3F51B5), brightness: Brightness.light),
+      darkTheme: ThemeData(useMaterial3: true, colorSchemeSeed: const Color(0xFF3F51B5), brightness: Brightness.dark),
+      themeMode: _dark ? ThemeMode.dark : ThemeMode.light,
+      home: Block4Page(dark: _dark, onToggle: _toggle),
     );
+  }
+
+  void _toggle() {
+    setState(() => _dark = !_dark);
   }
 }
 
-class AssetsScreen extends StatelessWidget {
-  const AssetsScreen({super.key});
+class Block4Page extends StatelessWidget {
+  const Block4Page({super.key, required this.dark, required this.onToggle});
+
+  final bool dark;
+  final VoidCallback onToggle;
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('ПР 12 — Блок 1')),
+      appBar: AppBar(title: const Text('ПР 12 — Блок 4: темы')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: onToggle,
+        child: Icon(dark ? Icons.light_mode : Icons.dark_mode),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.asset('assets/images/1.0x/banner.png')),
-          const Text('Баннер: плотности 1.0x/2.0x/3.0x'),
-          const SizedBox(height: 12),
-          const CircleAvatar(radius: 28, backgroundImage: AssetImage('assets/images/avatar.png')),
+          Text('Светлая и тёмная тема', style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 8),
+          Text('Material 3: цвета берутся из colorScheme текущей темы.'),
           const SizedBox(height: 12),
           Container(
-            height: 48,
-            decoration: const BoxDecoration(
-              image: DecorationImage(image: AssetImage('assets/images/pattern.png'), repeat: ImageRepeat.repeat),
-            ),
+            height: 72,
+            color: cs.primary,
             alignment: Alignment.center,
-            child: const Text('pattern.png (повтор)'),
+            child: Text('primary', style: TextStyle(color: cs.onPrimary, fontSize: 20)),
           ),
-          const SizedBox(height: 12),
-          const Text('Галерея (10 фото):'),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: 10,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-            ),
-            itemBuilder: (_, i) => ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset('assets/images/gallery/photo_${i.toString().padLeft(2, '0')}.png', fit: BoxFit.cover),
+          const SizedBox(height: 8),
+          Container(
+            height: 72,
+            color: cs.secondary,
+            alignment: Alignment.center,
+            child: Text('secondary', style: TextStyle(color: cs.onSecondary, fontSize: 20)),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            height: 72,
+            color: cs.error,
+            alignment: Alignment.center,
+            child: Text('error', style: TextStyle(color: cs.onError, fontSize: 20)),
+          ),
+          const SizedBox(height: 16),
+          ElevatedButton(onPressed: onToggle, child: const Text('Переключить тему')),
+          const SizedBox(height: 8),
+          OutlinedButton(onPressed: onToggle, child: const Text('OutlinedButton')),
+          const SizedBox(height: 8),
+          TextButton(onPressed: onToggle, child: const Text('TextButton')),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: Icon(Icons.palette, color: cs.primary),
+              title: const Text('Card и ListTile'),
+              subtitle: const Text('Тоже перекрашиваются темой'),
             ),
           ),
+          SwitchListTile(value: dark, onChanged: (_) => onToggle(), title: const Text('Тхмпоблоитьрять тему')),
         ],
       ),
     );
