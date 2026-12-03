@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'block2.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 void main() => runApp(const PracticApp());
@@ -177,13 +178,7 @@ class _BeforeAfterState extends State<BeforeAfter> {
     );
   }
 }
-class Block2 extends StatelessWidget {
-  const Block2({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return const Center(child: Text('Блок 2: SVG и Lottie (задания 11-20)'));
-  }
-}
+
 
 class Block3 extends StatelessWidget {
   const Block3({super.key});

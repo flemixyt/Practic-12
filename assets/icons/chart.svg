@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+<rect width="400" height="220" fill="#FFF"/>
+<line x1="40" y1="190" x2="380" y2="190" stroke="#2A2F45" stroke-width="2"/>
+<line x1="40" y1="190" x2="40" y2="20" stroke="#2A2F45" stroke-width="2"/>
+<rect x="60" y="130" width="34" height="60" fill="#5B6ABF"/>
+<rect x="120" y="80" width="34" height="110" fill="#5B6ABF"/>
+<rect x="180" y="110" width="34" height="80" fill="#5B6ABF"/>
+<rect x="240" y="40" width="34" height="150" fill="#5B6ABF"/>
+<rect x="300" y="95" width="34" height="95" fill="#5B6ABF"/>
+<text x="60" y="207" font-size="12" fill="#2A2F45">Янв</text>
+<text x="120" y="207" font-size="12" fill="#2A2F45">Фев</text>
+<text x="180" y="207" font-size="12" fill="#2A2F45">Мар</text>
+<text x="240" y="207" font-size="12" fill="#2A2F45">Апр</text>
+<text x="300" y="207" font-size="12" fill="#2A2F45">Май</text></svg>
