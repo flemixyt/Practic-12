@@ -236,7 +236,7 @@ class _Block2State extends State<Block2> with TickerProviderStateMixin {
             () { if (mounted) setState(() => busy = false); });
       },
       child: busy
-          ? const SizedBox(width: 26, height: 26, child: Lottie.asset('assets/lottie/spin.json'))
+          ? SizedBox(width: 26, height: 26, child: Lottie.asset('assets/lottie/spin.json'))
           : const Text('Подтвердить')));
 
   Widget _fpsSec() => Column(children: [
