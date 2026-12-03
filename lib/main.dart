@@ -38,7 +38,7 @@ class HomePage extends StatelessWidget {
           IconButton(tooltip: 'Светлая / тёмная тема', onPressed: onToggleTheme, icon: const Icon(Icons.brightness_6)),
         ]),
         bottomNavigationBar: const TabBar(tabs: [Tab(text: 'Блок 1'), Tab(text: 'Блок 2'), Tab(text: 'Блок 3'), Tab(text: 'Блок 4')]),
-        body: const TabBarView(children: [Block1(), Block2(), Block3(), Block4()]),
+        body: TabBarView(children: [Block1(), Block2(), Block3(), Block4(onToggleTheme: onToggleTheme)]),
       ),
     );
   }
