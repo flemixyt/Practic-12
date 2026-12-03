@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'block2.dart';
+import 'block3.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 void main() => runApp(const PracticApp());
@@ -39,7 +40,7 @@ class HomePage extends StatelessWidget {
           IconButton(tooltip: 'Светлая / тёмная тема', onPressed: onToggleTheme, icon: const Icon(Icons.brightness_6)),
         ]),
         bottomNavigationBar: const TabBar(tabs: [Tab(text: 'Блок 1'), Tab(text: 'Блок 2'), Tab(text: 'Блок 3'), Tab(text: 'Блок 4')]),
-        body: TabBarView(children: [Block1(), Block2(), Block3(), Block4(onToggleTheme: onToggleTheme)]),
+        body: TabBarView(children: [Block1(), Block2(), Block3Screen(), Block4(onToggleTheme: onToggleTheme)]),
       ),
     );
   }
@@ -180,8 +181,9 @@ class _BeforeAfterState extends State<BeforeAfter> {
 }
 
 
-class Block3 extends StatelessWidget {
-  const Block3({super.key});
+class Block3Legacy extends StatelessWidget {
+  const Block3Legacy({super.key});
+git add -A && git commit -m "блок 3: шрифты, иконочный ttf, задания 21-30" && git push
   @override
   Widget build(BuildContext context) {
     return ListView(

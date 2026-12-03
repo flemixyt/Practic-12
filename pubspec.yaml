@@ -59,6 +59,34 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  fonts:
+    - family: ReaderSerif
+      fonts:
+        - asset: assets/fonts/PTSerif-Regular.ttf
+    - family: ReaderSans
+      fonts:
+        - asset: assets/fonts/PTSans-Regular.ttf
+    - family: ReaderMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf
+    - family: ReaderRounded
+      fonts:
+        - asset: assets/fonts/Nunito-Regular.ttf
+    - family: BrandDisplay
+      fonts:
+        - asset: assets/fonts/Unbounded-Regular.ttf
+    - family: FontGR
+      fonts:
+        - asset: assets/fonts/NotoSansGR-Regular.ttf
+    - family: AppIcons
+      fonts:
+        - asset: assets/fonts/AppIcons.ttf
+    - family: FallbackSC
+      fonts:
+        - asset: assets/fonts/FallbackSC.ttf
+    - family: FallbackAR
+      fonts:
+        - asset: assets/fonts/FallbackAR.ttf
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

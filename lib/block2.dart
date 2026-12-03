@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_svg/flutter_svg.dart';
@@ -26,7 +27,7 @@ class _Block2State extends State<Block2> with TickerProviderStateMixin {
       (i) => AnimationController(vsync: this, duration: const Duration(seconds: 1)));
   late final AnimationController loop = AnimationController(vsync: this,
       duration: const Duration(seconds: 2))..repeat();
-  late final Ticker ticker = createTicker(tick)..start();
+  late final Ticker ticker = createTicker(tick);
 
   void tick(Duration d) {
     fr++;
@@ -42,7 +43,7 @@ class _Block2State extends State<Block2> with TickerProviderStateMixin {
   }
 
   Future<void> init() async {
-    for (final n in const ['spin', 'move', 'done', 'onboard']) {
+    for (final n in const ['spin', 'move', 'done', 'onboard', 'lamp']) {
       final c = await AssetLottie('assets/lottie/$n.json').load();
       if (!mounted) return;
       setState(() => comps[n] = c);
@@ -55,6 +56,7 @@ class _Block2State extends State<Block2> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    ticker.start();
     init();
     page.addListener(() {
       if (!page.hasClients) return;
@@ -128,8 +130,15 @@ class _Block2State extends State<Block2> with TickerProviderStateMixin {
             height: box.maxHeight * 0.354, child: room('Бакалея')),
         Positioned(left: box.maxWidth * 0.529, top: box.maxHeight * 0.546, width: box.maxWidth * 0.409,
             height: box.maxHeight * 0.354, child: room('Касса')),
-        Positioned(left: 12, top: 4, child: Text('Выбран: ${dept.isEmpty ? "—" : dept}',
-            style: const TextStyle(fontSize: 12))),
+        Positioned(left: 12, top: 4, child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xFF23262F) : Colors.white,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: Colors.black26)),
+            child: Text('Выбран: ${dept.isEmpty ? "—" : dept}',
+                style: const TextStyle(fontSize: 12)))),
       ]));
 
   Widget _delivery() {
@@ -173,10 +182,10 @@ class _Block2State extends State<Block2> with TickerProviderStateMixin {
       child: const Text('Победа!')));
 
   Widget _recolorSec() => Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Expanded(child: Center(child: comps['spin'] != null
-            ? Lottie(composition: comps['spin']!, controller: loop, width: 110,
+        Expanded(child: Center(child: comps['lamp'] != null
+            ? Lottie(composition: comps['lamp']!, width: 110,
                 delegates: LottieDelegates(values: [
-                  ValueDelegate.color(const ['lamp', '**'], value: recolor)]))
+                  ValueDelegate.color(const ['lamp', 'bulb', 'fill'], value: recolor)]))
             : const CircularProgressIndicator())),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           for (final c in const [Color(0xFFF5A623), Color(0xFFE53935), Color(0xFF43A047), Color(0xFF8E24AA)])
@@ -204,7 +213,7 @@ class _Block2State extends State<Block2> with TickerProviderStateMixin {
 
   Widget _onboard() => comps['onboard'] == null
       ? const Center(child: CircularProgressIndicator())
-      : PageView(controller: page, children: [
+      : PageView(scrollBehavior: const ScrollBehavior().copyWith(dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse}),controller: page, children: [
           for (var i = 0; i < 3; i++)
             Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Expanded(child: Center(child: Lottie(composition: comps['onboard']!, controller: ob[i], width: 180))),
